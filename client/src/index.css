@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+:root {
+  /* Kaelor Technologies Color System */
+  --kaelor-navy: #001C48;
+  --kaelor-blue: #075AC8;
+  --kaelor-electric: #087FF5;
+  --kaelor-sky: #38A4FF;
+
+  /* Background */
+  --background: #FFFFFF;
+  --background-soft: #F5F9FF;
+  --background-blue: #EDF6FF;
+
+  /* Text */
+  --heading: #071A33;
+  --text: #475569;
+  --text-muted: #7C8A9F;
+
+  /* UI */
+  --surface: #FFFFFF;
+  --border: #DCE7F5;
+
+  /* Dark Sections */
+  --dark: #00142F;
+  --dark-secondary: #002B63;
+
+  /* Brand Gradient */
+  --brand-gradient: linear-gradient(135deg, #075AC8, #087FF5);
+  --text-gradient: linear-gradient(90deg, #075AC8, #087FF5);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', 'Inter', 'Roboto', sans-serif;
+    background-color: var(--background);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    color: var(--heading);
+    font-weight: 700;
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-in-out;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.6s ease-out;
+  }
+
+  .text-gradient {
+    background: var(--text-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .primary-button {
+    background: var(--brand-gradient);
+    color: #FFFFFF;
+    border-radius: 10px;
+    transition: all 0.2s ease;
+  }
+  .primary-button:hover {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(8, 127, 245, 0.4);
+  }
+
+  .secondary-button {
+    background: #FFFFFF;
+    color: var(--kaelor-blue);
+    border: 1px solid #B8D7FA;
+    border-radius: 10px;
+    transition: all 0.2s ease;
+  }
+  .secondary-button:hover {
+    border-color: var(--kaelor-blue);
+    background: #F5F9FF;
+    transform: translateY(-2px);
+  }
+
+  .kaelor-card {
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0, 28, 72, 0.07);
+    transition: all 0.3s ease;
+  }
+  .kaelor-card:hover {
+    border-color: #87BFFF;
+    box-shadow: 0 14px 40px rgba(7, 90, 200, 0.13);
+  }
+
+  .dark-section {
+    background: linear-gradient(135deg, #00142F 0%, #002B63 60%, #064FAE 100%);
+    color: #FFFFFF;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+[id] {
+  scroll-margin-top: 100px;
+}
+
+::selection {
+  background: var(--kaelor-sky);
+  color: #FFFFFF;
+}
+
+*:focus-visible {
+  outline: 2px solid var(--kaelor-electric);
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background-soft);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--kaelor-blue);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--kaelor-electric);
+}
