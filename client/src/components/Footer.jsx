@@ -13,11 +13,13 @@ const Footer = () => {
 
     const footerLinks = {
         services: [
-            { name: 'Product Strategy', href: '#services' },
-            { name: 'Web Design', href: '#services' },
-            { name: 'Mobile Apps', href: '#services' },
-            { name: 'Full-Stack Development', href: '#services' },
-            { name: 'UI/UX Audit', href: '#services' },
+            { name: 'Custom Software Development', href: '#services' },
+            { name: 'Web Application Development', href: '#services' },
+            { name: 'SaaS & MVP Development', href: '#services' },
+            { name: 'AI Automation & Integrations', href: '#services' },
+            { name: 'API Development & Integration', href: '#services' },
+            { name: 'UI/UX Design', href: '#services' },
+            { name: 'Software Consulting', href: '#services' },
             { name: 'Support & Maintenance', href: '#services' },
         ],
         company: [
@@ -47,7 +49,7 @@ const Footer = () => {
     const socialLinks = [
         { icon: Linkedin, href: 'https://www.linkedin.com/company/kaelor-technologies/about/', label: 'LinkedIn' },
         { icon: Twitter, href: 'https://twitter.com', label: 'Twitter' },
-        { icon: Facebook, href: 'https://facebook.com', label: 'Facebook' },
+        { icon: Facebook, href: 'https://www.facebook.com/profile.php?id=61592488480286', label: 'Facebook' },
         { icon: Instagram, href: 'https://instagram.com', label: 'Instagram' },
     ];
 
@@ -73,18 +75,29 @@ const Footer = () => {
 
                         {/* Contact Info */}
                         <div className="space-y-3 mb-6">
-                            <a href="tel:+15551234567" className="flex items-center gap-3 text-gray-300 hover:text-accent-blue transition-colors">
+                            <a href="tel:+817094604467" className="flex items-center gap-3 text-gray-300 hover:text-accent-blue transition-colors">
                                 <Phone className="w-4 h-4" />
-                                <span className="font-body text-sm">+1 (555) 123-4567</span>
+                                <span className="font-body text-sm">+81-70-9460-4467</span>
                             </a>
-                            <a href="mailto:hello@kaelor-technologies.com" className="flex items-center gap-3 text-gray-300 hover:text-accent-blue transition-colors">
+                            <a href="mailto:kaelortechnologies@gmail.com
+" className="flex items-center gap-3 text-gray-300 hover:text-accent-blue transition-colors">
                                 <Mail className="w-4 h-4" />
-                                <span className="font-body text-sm">hello@kaelor-technologies.com</span>
+                                <span className="font-body text-sm">kaelortechnologies@gmail.com
+                                </span>
                             </a>
-                            <div className="flex items-start gap-3 text-gray-300">
-                                <MapPin className="w-4 h-4 mt-1 flex-shrink-0" />
-                                <span className="font-body text-sm">123 Business St<br />San Francisco, CA 94102</span>
-                            </div>
+                            <a
+                                href="https://www.google.com/maps/place/Kaelor+Technologies/@35.7006558,139.7607835,1058m/data=!3m2!1e3!4b1!4m6!3m5!1s0x60188d08652c7c55:0x3242a25eca7a37f5!8m2!3d35.7006558!4d139.7607835!16s%2Fg%2F11nvm93dcr?entry=ttu&g_ep=EgoyMDI2MDgyNi4wIKXMDSoASAFQAw%3D%3D"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="flex items-start gap-3 text-gray-300 hover:text-accent-blue transition-colors"
+>
+                            <MapPin className="w-4 h-4 mt-1 flex-shrink-0" />
+                            <span className="font-body text-sm">
+                            1-19 Kanda Surugadai 2-chome (Kaede-dori)
+                             <br />
+                             Chiyoda City, Tokyo 101-0062
+                             </span>
+                            </a>
                         </div>
 
                         {/* Badges */}

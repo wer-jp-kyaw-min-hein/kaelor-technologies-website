@@ -5,21 +5,46 @@ import { Linkedin, Mail } from 'lucide-react';
 const Team = () => {
     const teamMembers = [
         {
-            name: 'Uttam',
+            name: 'Kyaw-Min-Hein',
             role: 'Developer',
-            credentials: 'Android App & Website Development',
-            image: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=600&q=80',
-            linkedin: 'https://linkedin.com',
+            credentials: 'Founder & Co-Lead Developer',
+            image: "/team/founder.png",
+            linkedin: 'https://www.linkedin.com/in/kyawminhein5/',
+            email: 'kyaw-min-hein@company.com',
+        },
+        {
+            name: 'Tapas',
+            role: 'Developer',
+            credentials: 'Tech Lead/CTO',
+            image: "/team/dev2.png",
+            linkedin: 'https://www.linkedin.com/in/tapas-mohanty/',
             email: 'uttam@company.com',
         },
         {
-            name: 'Kyaw-Min-Hein',
-            role: 'Developer',
-            credentials: 'Frontend & Full Stack Development',
-            image: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=600&q=80',
-            linkedin: 'https://linkedin.com',
-            email: 'kyaw-min-hein@company.com',
+            name: 'F M Nahid Hossein',
+            role: 'UI/UX designer',
+            credentials: 'Lead designer & collaborator',
+            image: "/team/designer1.png",
+            linkedin: 'https://www.linkedin.com/in/wut-yi-kyaw-1b0859317/',
+            email: 'uttam@company.com',
         },
+        {
+            name: 'Timeea Szk',
+            role: 'UI/UX designer',
+            credentials: 'design & collaboration',
+            image: "/team/designer2.jpg",
+            linkedin: 'https://www.linkedin.com/in/wut-yi-kyaw-1b0859317/',
+            email: 'uttam@company.com',
+        },
+        {
+            name: 'Wut Yi Kyaw',
+            role: 'VA',
+            credentials: 'Project Coordinator Virtual Assistant',
+            image: "/team/project coordinator & virtual assistant.png",
+            linkedin: 'https://www.linkedin.com/in/wut-yi-kyaw-1b0859317/',
+            email: 'uttam@company.com',
+        },
+        
     ];
 
     return (
