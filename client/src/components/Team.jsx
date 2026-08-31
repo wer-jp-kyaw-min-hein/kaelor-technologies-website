@@ -23,7 +23,7 @@ const Team = () => {
         {
             name: 'Tapas',
             role: 'Developer',
-            credentials: 'Our Team & Collaborators',
+            credentials: 'Our Team & Collaborator',
             image: "/team/dev2.png",
             linkedin: 'https://www.linkedin.com/in/tapas-mohanty/',
             email: 'tapas@company.com',
