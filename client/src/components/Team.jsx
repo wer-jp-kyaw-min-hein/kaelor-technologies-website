@@ -15,7 +15,7 @@ const Team = () => {
         {
             name: 'Uttam-Kumar',
             role: 'Developer',
-            credentials: 'Technical Lead/CTO',
+            credentials: 'Technical Lead & Partner',
             image: "/team/dev1.jpg",
             linkedin: 'https://www.linkedin.com/in/uttam-kb/',
             email: 'uttam@company.com',
@@ -23,7 +23,7 @@ const Team = () => {
         {
             name: 'Tapas',
             role: 'Developer',
-            credentials: 'Tech Lead/CTO',
+            credentials: 'Our Team & Collaborators',
             image: "/team/dev2.png",
             linkedin: 'https://www.linkedin.com/in/tapas-mohanty/',
             email: 'tapas@company.com',
