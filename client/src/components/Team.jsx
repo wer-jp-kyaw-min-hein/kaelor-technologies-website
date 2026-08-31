@@ -13,12 +13,20 @@ const Team = () => {
             email: 'kyaw-min-hein@company.com',
         },
         {
+            name: 'Uttam-Kumar',
+            role: 'Developer',
+            credentials: 'Technical Lead/CTO',
+            image: "/team/dev1.jpg",
+            linkedin: 'https://www.linkedin.com/in/uttam-kb/',
+            email: 'uttam@company.com',
+        },
+        {
             name: 'Tapas',
             role: 'Developer',
             credentials: 'Tech Lead/CTO',
             image: "/team/dev2.png",
             linkedin: 'https://www.linkedin.com/in/tapas-mohanty/',
-            email: 'uttam@company.com',
+            email: 'tapas@company.com',
         },
         {
             name: 'F M Nahid Hossein',
@@ -26,7 +34,7 @@ const Team = () => {
             credentials: 'Lead designer & collaborator',
             image: "/team/designer1.png",
             linkedin: 'https://www.linkedin.com/in/wut-yi-kyaw-1b0859317/',
-            email: 'uttam@company.com',
+            email: 'nahid@company.com',
         },
         {
             name: 'Timeea Szk',
@@ -34,7 +42,7 @@ const Team = () => {
             credentials: 'design & collaboration',
             image: "/team/designer2.jpg",
             linkedin: 'https://www.linkedin.com/in/wut-yi-kyaw-1b0859317/',
-            email: 'uttam@company.com',
+            email: 'timeea@company.com',
         },
         {
             name: 'Wut Yi Kyaw',
@@ -42,7 +50,7 @@ const Team = () => {
             credentials: 'Project Coordinator Virtual Assistant',
             image: "/team/project coordinator & virtual assistant.png",
             linkedin: 'https://www.linkedin.com/in/wut-yi-kyaw-1b0859317/',
-            email: 'uttam@company.com',
+            email: 'wut@company.com',
         },
         
     ];
