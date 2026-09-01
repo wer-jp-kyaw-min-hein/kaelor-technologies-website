@@ -126,20 +126,20 @@ const Contact = () => {
         {
             icon: Phone,
             label: 'Phone',
-            value: '+1 (555) 123-4567',
-            link: 'tel:+15551234567',
+            value: '+81-70-9460-4467',
+            link: 'tel:+817094604467',
         },
         {
             icon: Mail,
             label: 'Email',
-            value: 'hello@kaelor-technologies.com',
-            link: 'mailto:hello@kaelor-technologies.com',
+            value: 'kaelortechnologies@gmail.comm',
+            link: 'mailto:kaelor-technologies.com',
         },
         {
             icon: MapPin,
             label: 'Office',
-            value: '123 Business St, San Francisco, CA 94102',
-            link: 'https://maps.google.com',
+            value: '1-19 Kaede St, Chiyoda Tokyo, 101-0062',
+            link: 'https://www.google.com/maps/place/Kaelor+Technologies/@35.7006558,139.7607835,1058m/data=!3m2!1e3!4b1!4m6!3m5!1s0x60188d08652c7c55:0x3242a25eca7a37f5!8m2!3d35.7006558!4d139.7607835!16s%2Fg%2F11nvm93dcr?entry=ttu&g_ep=EgoyMDI2MDgyNi4wIKXMDSoASAFQAw%3D%3D',
         },
     ];
 
