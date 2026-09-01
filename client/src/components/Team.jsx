@@ -8,7 +8,7 @@ const Team = () => {
             name: 'Kyaw-Min-Hein',
             role: 'Developer',
             credentials: 'Founder & Co-Lead Developer',
-            image: "/team/founder.png",
+            image: "/team/IMG_1474.PNG",
             linkedin: 'https://www.linkedin.com/in/kyawminhein5/',
             email: 'kyaw-min-hein@company.com',
         },
@@ -45,12 +45,12 @@ const Team = () => {
             email: 'timeea@company.com',
         },
         {
-            name: 'Wut Yi Kyaw',
-            role: 'VA',
-            credentials: 'Project Coordinator Virtual Assistant',
-            image: "/team/project coordinator & virtual assistant.png",
-            linkedin: 'https://www.linkedin.com/in/wut-yi-kyaw-1b0859317/',
-            email: 'wut@company.com',
+            name: 'Myo Sandi Htwe',
+            role: 'Marketing',
+            credentials: 'Business Development & Marketing Specialist',
+            image: "/team/IMG_1472.PNG",
+            linkedin: '',
+            email: 'kyaw-min-hein@company.com',
         },
         
     ];
