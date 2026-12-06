@@ -110,6 +110,8 @@ const Testimonials = () => {
                                             <img
                                                 src={testimonials[currentIndex].image}
                                                 alt={testimonials[currentIndex].author}
+                                                loading="lazy"
+                                                decoding="async"
                                                 className="w-full h-full object-cover"
                                             />
                                         </div>

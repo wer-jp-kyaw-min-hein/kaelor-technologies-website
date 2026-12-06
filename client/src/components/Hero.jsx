@@ -1,160 +1,94 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Shield, Award, CheckCircle2 } from 'lucide-react';
-
-const Hero = () => {
-    const mockupScreens = [
-        'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80',
-        'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80',
-        'https://images.unsplash.com/photo-1557821552-17105176677c?w=800&q=80',
-    ];
-
-    const badges = [
-        { icon: Shield, text: 'ISO Certified' },
-        { icon: CheckCircle2, text: 'GDPR Compliant' },
-        { icon: Award, text: 'Award Winning' },
-    ];
-
-    const [currentScreen, setCurrentScreen] = React.useState(0);
-
-    React.useEffect(() => {
-        const interval = setInterval(() => {
-            setCurrentScreen((prev) => (prev + 1) % mockupScreens.length);
-        }, 3000);
-        return () => clearInterval(interval);
-    }, []);
-
+const Hero = ({ theme = 'light' }) => {
     return (
-        <section className="min-h-screen flex items-center pt-32 pb-16 md:pt-24 md:pb-12" style={{ background: 'radial-gradient(circle at 80% 20%, #E7F3FF 0%, transparent 35%), #FFFFFF' }}>
-            <div className="container mx-auto px-6 md:px-12">
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <section className="hero-section relative w-full min-h-screen flex items-start overflow-hidden border border-[#001E50]/10 font-manrope pt-28 pb-12 sm:pt-33 md:pt-37 lg:pt-42">
 
-                    {/* Left Content */}
-                    <div className="text-left space-y-8">
-                        <motion.h1
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.6 }}
-                            className="font-display text-4xl md:text-5xl lg:text-6xl leading-tight font-bold" style={{ color: '#071A33' }}
-                        >
-                            Building Digital Solutions<br />
-                            <span className="text-gradient">That Empower Growth.</span>
-                        </motion.h1>
+            {/* Background Image Layer */}
+            <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-80">
+                <img
+                    src="/hero-light.webp"
+                    alt=""
+                    aria-hidden="true"
+                    data-theme-image="light"
+                    fetchPriority={theme === 'light' ? 'high' : 'low'}
+                    decoding="async"
+                    className={`hero-background-image absolute inset-0 w-full h-full transition-opacity duration-300 ${theme === 'light' ? 'opacity-100' : 'opacity-0'}`}
+                />
+                <img
+                    src="/hero-dark.webp"
+                    alt=""
+                    aria-hidden="true"
+                    data-theme-image="dark"
+                    fetchPriority={theme === 'dark' ? 'high' : 'low'}
+                    decoding="async"
+                    className={`hero-background-image absolute inset-0 w-full h-full transition-opacity duration-300 ${theme === 'dark' ? 'opacity-100' : 'opacity-0'}`}
+                />
+            </div>
 
-                        <motion.h2
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 0.1, duration: 0.6 }}
-                            className="font-body text-lg md:text-xl text-body-text leading-relaxed max-w-xl"
-                        >
-                            We build scalable software solutions for ambitious businesses.
-                        </motion.h2>
+            <div className={`hero-overlay-light absolute inset-0 pointer-events-none transition-opacity duration-300 ${theme === 'light' ? 'opacity-100' : 'opacity-0'}`} />
+            <div className={`hero-overlay-dark absolute inset-0 pointer-events-none transition-opacity duration-300 ${theme === 'dark' ? 'opacity-100' : 'opacity-0'}`} />
 
-                        {/* CTAs */}
-                        <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 0.2, duration: 0.6 }}
-                            className="flex flex-col sm:flex-row gap-4"
-                        >
-                            <a
-                                href="#contact"
-                                className="primary-button inline-flex items-center justify-center px-8 py-4 font-body font-medium"
-                            >
-                                Start a Project
-                            </a>
-                            <a
-                                href="#services"
-                                className="secondary-button inline-flex items-center justify-center px-8 py-4 font-body font-medium"
-                            >
-                                Our Services &rarr;
-                            </a>
-                        </motion.div>
+            {/* Main Hero Content (Responsive Container) */}
+            <div className="container mx-auto px-4 sm:px-6 md:px-12 relative z-10 w-full max-w-[1440px]">
+                <div className="flex flex-col items-start text-left max-w-[920px] ml-5 md:ml-8 lg:ml-19">
 
-                        {/* Built for micro copy */}
-                        <motion.p
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            transition={{ delay: 0.3, duration: 0.6 }}
-                            className="text-sm text-muted font-body"
-                        >
-                            Built for: <span className="text-body-text font-medium">B2B SaaS • E-commerce • Enterprises</span>
-                        </motion.p>
-
-                        {/* Trust Badges */}
-                        <motion.div
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            transition={{ delay: 0.4, duration: 0.6 }}
-                            className="flex flex-wrap items-center gap-6 pt-4 border-t border-border-light"
-                        >
-                            {badges.map((badge, index) => (
-                                <div key={index} className="flex items-center gap-2 text-body-text">
-                                    <badge.icon className="w-5 h-5 text-primary-blue" />
-                                    <span className="text-sm font-body">{badge.text}</span>
-                                </div>
-                            ))}
-                        </motion.div>
-                    </div>
-
-                    {/* Right Device Mockup */}
-                    <motion.div
-                        initial={{ opacity: 0, scale: 0.95 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        transition={{ delay: 0.3, duration: 0.8 }}
-                        className="relative"
+                    {/* Main Headline */}
+                    <motion.h1
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.6 }}
+                        className="hero-title text-[2rem] sm:text-5xl md:text-[54px] lg:text-[64px] font-manrope font-bold text-[#103163] tracking-[-1px] leading-[1.05] md:leading-[1.1]"
                     >
-                        {/* Device Frame */}
-                        <div className="relative bg-primary-navy rounded-2xl shadow-2xl p-3 md:p-4">
-                            {/* Browser Bar */}
-                            <div className="bg-white/10 rounded-t-lg px-3 py-2 flex items-center gap-2 mb-2">
-                                <div className="flex gap-1.5">
-                                    <div className="w-2.5 h-2.5 rounded-full bg-red-400"></div>
-                                    <div className="w-2.5 h-2.5 rounded-full bg-yellow-400"></div>
-                                    <div className="w-2.5 h-2.5 rounded-full bg-green-400"></div>
-                                </div>
-                                <div className="flex-1 bg-white/5 rounded px-3 py-1 text-xs text-white/50">
-                                    https://example.com
-                                </div>
-                            </div>
-                            
-                            {/* Screen Content */}
-                            <div className="aspect-[16/10] bg-white rounded-lg overflow-hidden relative">
-                                <motion.img
-                                    key={currentScreen}
-                                    src={mockupScreens[currentScreen]}
-                                    alt="Project mockup"
-                                    initial={{ opacity: 0 }}
-                                    animate={{ opacity: 1 }}
-                                    exit={{ opacity: 0 }}
-                                    transition={{ duration: 0.5 }}
-                                    className="w-full h-full object-cover"
-                                />
-                            </div>
+                        Building digital solutions <br />
+                        that <span className="hero-highlight text-[#335CFF]">empower growth.</span>
+                    </motion.h1>
 
-                            {/* Accent Line */}
-                            <div className="absolute -bottom-2 -right-2 w-20 h-20 bg-accent-blue rounded-full blur-2xl opacity-30"></div>
-                        </div>
+                    {/* Subtitle */}
+                    <motion.p
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.1, duration: 0.6 }}
+                        className="hero-description text-[#103163] text-sm sm:text-base md:text-[18px] lg:text-[20px] leading-[1.6] font-normal mt-4 mb-6 max-w-[600px] md:max-w-[779px]"
+                    >
+                        We build scalable software solutions for ambitious businesses.
+                    </motion.p>
 
-                        {/* Client Logos Strip */}
-                        <motion.div
-                            initial={{ opacity: 0, y: 10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 0.6, duration: 0.6 }}
-                            className="mt-6 flex items-center justify-center gap-4 text-xs text-muted"
+                    {/* CTA Button with Arrow */}
+                    <motion.div
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.2, duration: 0.6 }}
+                        className="flex flex-col sm:flex-row gap-4 mt-5 sm:mt-7"
+                    >
+                        <a
+                            href="#contact"
+                            className="group inline-flex items-center justify-center gap-2 w-[160px] sm:w-[190px] h-[40px] sm:h-[46px] text-white font-normal rounded-full bg-gradient-to-r from-[#335CFF] to-[#103163] shadow-md shadow-blue-500/20 hover:opacity-95 transition-all text-sm sm:text-base"
                         >
-                            <span className="font-body">Trusted by:</span>
-                            <div className="flex gap-3">
-                                {['Microsoft', 'Google', 'Amazon'].map((name) => (
-                                    <div key={name} className="px-3 py-1.5 bg-white rounded shadow-sm text-body-text font-medium">
-                                        {name}
-                                    </div>
-                                ))}
-                            </div>
-                        </motion.div>
+                            <span>Start a project</span>
+                            <svg
+                                xmlns="http://w3.org"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                                strokeWidth={2}
+                                stroke="currentColor"
+                                className="w-4 h-4 transition-transform group-hover:translate-x-1"
+                            >
+                                <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3"
+                                />
+                            </svg>
+                        </a>
+
+
+
                     </motion.div>
+
                 </div>
             </div>
+
         </section>
     );
 };

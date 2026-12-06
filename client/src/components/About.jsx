@@ -24,6 +24,8 @@ const About = () => {
                             <img
                                 src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=2301&auto=format&fit=crop&ixlib=rb-4.0.3"
                                 alt="Our Office"
+                                loading="lazy"
+                                decoding="async"
                                 className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
                             />
                         </div>

@@ -6,28 +6,53 @@
   --kaelor-blue: #075AC8;
   --kaelor-electric: #087FF5;
   --kaelor-sky: #38A4FF;
+  --primary-navy: #001C48;
+  --primary-blue: #075AC8;
+  --accent-blue: #087FF5;
+  --accent-light: #38A4FF;
 
   /* Background */
+  --background: #061827;
+  --background-soft: #102234;
+  --background-blue: #0E2540;
+
+  /* Text */
+  --heading: #F4F8FF;
+  --text: #D9E6F8;
+  --text-muted: #A9B9D2;
+
+  /* UI */
+  --surface: #10243B;
+  --border: #213C5E;
+
+  /* Dark Sections */
+  --dark: #04111E;
+  --dark-secondary: #0C1F37;
+
+  /* Brand Gradient */
+  --brand-gradient: linear-gradient(135deg, #7BB8FF, #38A4FF);
+  --text-gradient: linear-gradient(90deg, #7BB8FF, #38A4FF);
+  color-scheme: dark;
+}
+
+html[data-theme='light'] {
+  --primary-navy: #001C48;
+  --primary-blue: #075AC8;
+  --accent-blue: #087FF5;
+  --accent-light: #38A4FF;
   --background: #FFFFFF;
   --background-soft: #F5F9FF;
   --background-blue: #EDF6FF;
-
-  /* Text */
   --heading: #071A33;
   --text: #475569;
   --text-muted: #7C8A9F;
-
-  /* UI */
   --surface: #FFFFFF;
   --border: #DCE7F5;
-
-  /* Dark Sections */
   --dark: #00142F;
   --dark-secondary: #002B63;
-
-  /* Brand Gradient */
   --brand-gradient: linear-gradient(135deg, #075AC8, #087FF5);
   --text-gradient: linear-gradient(90deg, #075AC8, #087FF5);
+  color-scheme: light;
 }
 
 @layer base {
@@ -46,8 +71,23 @@
     font-family: 'Plus Jakarta Sans', 'Inter', 'Roboto', sans-serif;
     background-color: var(--background);
     color: var(--text);
+    transition: background-color 0.1s ease, color 0.1s ease;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  html[data-theme-transitioning='true'] body,
+  html[data-theme-transitioning='true'] body * {
+    transition-property: background-color, color, border-color, box-shadow, fill, stroke, opacity !important;
+    transition-duration: 360ms !important;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html[data-theme-transitioning='true'] body,
+    html[data-theme-transitioning='true'] body * {
+      transition-duration: 0.01ms !important;
+    }
   }
 
   h1, h2, h3, h4, h5, h6 {
@@ -55,6 +95,113 @@
     color: var(--heading);
     font-weight: 700;
   }
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--heading);
+  border-radius: 9999px;
+  transition: all 0.2s ease;
+  box-shadow: 0 8px 20px rgba(2, 8, 23, 0.08);
+}
+
+.theme-toggle:hover {
+  transform: translateY(-1px);
+  border-color: var(--primary-blue);
+}
+
+html[data-theme='dark'] .site-navbar {
+  background-color: #02122D !important;
+}
+
+html[data-theme='light'] .site-navbar {
+  background-color: #FEFEFE !important;
+}
+
+html[data-theme='dark'] .theme-toggle {
+  box-shadow: 0 10px 24px rgba(15, 27, 46, 0.32);
+}
+
+html[data-theme='dark'] .bg-white,
+html[data-theme='dark'] .bg-slate-50,
+html[data-theme='dark'] .bg-slate-100,
+html[data-theme='dark'] .kaelor-card,
+html[data-theme='dark'] .secondary-button {
+  background-color: var(--surface) !important;
+}
+
+html[data-theme='dark'] .secondary-button {
+  color: var(--heading) !important;
+  border-color: var(--border) !important;
+}
+
+html[data-theme='dark'] .text-body-text,
+html[data-theme='dark'] .text-slate-600,
+html[data-theme='dark'] .text-slate-500,
+html[data-theme='dark'] .text-muted {
+  color: var(--text) !important;
+}
+
+html[data-theme='dark'] .text-primary-navy,
+html[data-theme='dark'] .text-heading,
+html[data-theme='dark'] h1,
+html[data-theme='dark'] h2,
+html[data-theme='dark'] h3,
+html[data-theme='dark'] h4,
+html[data-theme='dark'] h5,
+html[data-theme='dark'] h6 {
+  color: var(--heading) !important;
+}
+
+html[data-theme='dark'] .hero-section h1 {
+  color: var(--heading) !important;
+}
+
+html[data-theme='dark'] .hero-section .hero-description {
+  color: var(--text) !important;
+}
+
+html[data-theme='dark'] .hero-section .hero-highlight {
+  color: var(--accent-light) !important;
+}
+
+.hero-overlay-light {
+  background: linear-gradient(to bottom right, rgba(254, 254, 255, .8), rgba(254, 254, 255, .5), transparent);
+}
+
+.hero-overlay-dark {
+  background: linear-gradient(110deg, rgba(7, 20, 38, .52) 0%, rgba(7, 20, 38, .28) 48%, rgba(7, 20, 38, .04) 100%);
+}
+
+/* Both theme backgrounds share the same artwork coordinates on wide screens.
+   On narrow screens, keep the wave in view while cropping to the viewport. */
+.hero-background-image {
+  object-position: 78% center;
+}
+
+@media (min-aspect-ratio: 4 / 3) {
+  .hero-background-image {
+    object-fit: fill;
+    object-position: center;
+  }
+}
+
+html[data-theme='dark'] .border-border-light,
+html[data-theme='dark'] .border-slate-200 {
+  border-color: var(--border) !important;
+}
+
+html[data-theme='dark'] body,
+html[data-theme='dark'] main,
+html[data-theme='dark'] section,
+html[data-theme='dark'] .bg-white {
+  background-color: var(--background);
 }
 
 @layer utilities {
