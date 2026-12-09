@@ -11,10 +11,10 @@ import Blog from '../components/Blog';
 import CTA from '../components/CTA';
 import Contact from '../components/Contact';
 
-const Home = () => {
+const Home = ({ theme }) => {
     return (
         <>
-            <Hero />
+            <Hero theme={theme} />
             <CredibilityStrip />
             <Services />
             <WorkGrid />

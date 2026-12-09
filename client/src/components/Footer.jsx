@@ -66,7 +66,7 @@ const Footer = () => {
                     {/* Brand Column */}
                     <div className="lg:col-span-2">
                         <a href="#" className="inline-block mb-6">
-                            <img src="/logo.jpeg" alt="Kaelor Technologies Logo" className="h-16 md:h-20 w-auto" />
+                            <img src="/logo.jpeg" alt="Kaelor Technologies Logo" loading="lazy" decoding="async" className="h-16 md:h-20 w-auto" />
                         </a>
                         <p className="font-body text-gray-300 mb-6 max-w-md leading-relaxed">
                             We design and build digital products that help businesses grow. 

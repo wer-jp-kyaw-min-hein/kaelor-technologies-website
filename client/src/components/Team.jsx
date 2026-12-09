@@ -44,14 +44,6 @@ const Team = () => {
             linkedin: 'https://www.linkedin.com/in/wut-yi-kyaw-1b0859317/',
             email: 'timeea@company.com',
         },
-        {
-            name: 'Myo Sandi Htwe',
-            role: 'Marketing',
-            credentials: 'Business Development & Marketing Specialist',
-            image: "/team/IMG_1472.PNG",
-            linkedin: '',
-            email: 'kyaw-min-hein@company.com',
-        },
         
     ];
 
@@ -91,6 +83,8 @@ const Team = () => {
                                     <img
                                         src={member.image}
                                         alt={member.name}
+                                        loading="lazy"
+                                        decoding="async"
                                         className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                                     />
                                     {/* Overlay with Social Links */}

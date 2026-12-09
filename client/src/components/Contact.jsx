@@ -132,7 +132,7 @@ const Contact = () => {
         {
             icon: Mail,
             label: 'Email',
-            value: 'kaelortechnologies@gmail.comm',
+            value: 'kaelortechnologies@gmail.com',
             link: 'mailto:kaelor-technologies.com',
         },
         {
@@ -397,7 +397,7 @@ const Contact = () => {
                                     className="p-4 bg-green-50 border-2 border-green-200 rounded flex items-start gap-3"
                                 >
                                     <CheckCircle className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
-                                    <div>
+                            <div>
                                         <p className="text-green-800 font-body font-semibold text-sm">
                                             Message sent successfully!
                                         </p>
@@ -452,11 +452,11 @@ const Contact = () => {
                                     <div className="w-12 h-12 rounded-lg bg-primary-blue flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
                                         <info.icon className="w-6 h-6 text-white" />
                                     </div>
-                                    <div>
+                                    <div className="min-w-0 flex-1">
                                         <p className="font-body text-sm text-muted mb-1">
                                             {info.label}
                                         </p>
-                                        <p className="font-body text-base text-body-text group-hover:text-primary-blue transition-colors">
+                                        <p className="font-body text-base text-body-text group-hover:text-primary-blue transition-colors break-words [overflow-wrap:anywhere]">
                                             {info.value}
                                         </p>
                                     </div>

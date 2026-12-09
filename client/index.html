@@ -3,6 +3,47 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (() => {
+        let theme = 'light';
+        try {
+          const savedTheme = localStorage.getItem('kaelor-theme');
+          theme = savedTheme === 'light' || savedTheme === 'dark'
+            ? savedTheme
+            : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        } catch {
+          theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.dataset.theme = theme;
+        const heroPreload = document.createElement('link');
+        heroPreload.rel = 'preload';
+        heroPreload.as = 'image';
+        heroPreload.href = theme === 'dark' ? '/hero-dark.webp' : '/hero-light.webp';
+        document.head.appendChild(heroPreload);
+      })();
+    </script>
+    <style>
+      html, body { min-height: 100%; margin: 0; }
+      html, body { background: #061827; }
+      html[data-theme='light'], html[data-theme='light'] body { background: #fff; }
+      #startup-screen {
+        position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center;
+        background: #061827; color: #f4f8ff; opacity: 1; visibility: visible;
+        transition: opacity 360ms ease, visibility 360ms ease;
+      }
+      html[data-theme='light'] #startup-screen { background: #f8fbff; color: #071a33; }
+      html.app-ready #startup-screen { opacity: 0; visibility: hidden; pointer-events: none; }
+      .startup-content { display: flex; flex-direction: column; align-items: center; gap: 12px; font-family: Arial, sans-serif; }
+      .startup-brand { font-size: 20px; font-weight: 700; letter-spacing: .28em; }
+      .startup-caption { font-size: 10px; letter-spacing: .3em; opacity: .65; }
+      .startup-loader { width: 112px; height: 2px; overflow: hidden; margin-top: 12px; background: rgba(125, 185, 255, .2); }
+      .startup-loader::after { content: ''; display: block; width: 45%; height: 100%; background: #38a4ff; animation: startup-progress 1s ease-in-out infinite; }
+      @keyframes startup-progress { from { transform: translateX(-110%); } to { transform: translateX(250%); } }
+      @media (prefers-reduced-motion: reduce) {
+        #startup-screen { transition: none; }
+        .startup-loader::after { animation: none; width: 100%; }
+      }
+    </style>
     
     <!-- Primary Meta Tags -->
     <title>Kaelor Technologies | Digital Solutions That Drive Growth</title>
@@ -113,6 +154,13 @@
     </script>
   </head>
   <body>
+    <div id="startup-screen" role="status" aria-live="polite">
+      <div class="startup-content">
+        <span class="startup-brand">KAELOR</span>
+        <span class="startup-caption">TECHNOLOGIES</span>
+        <span class="startup-loader" aria-hidden="true"></span>
+      </div>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
